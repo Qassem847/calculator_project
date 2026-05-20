@@ -1,34 +1,21 @@
-function add() {
-    calculate("+");
+function appendValue() {
+    document.getElementById("display").value += value;
 }
 
-function subtract() {
-    calculate("-");
+function clearDisplay() {
+    document.getElementById("display").value = "";
 }
 
-function multiply() {
-    calculate("*");
+function deleteLast(){
+    let current = document.getElementById("display").value;
+    document.getElementById("display").value = current.slice(0, -1);
 }
 
-function divide() {
-    calculate("/");
-}
-
-function calculate(operator) {
-    let num1 = Number(document.getElementById("num1").value);
-    let num2 = Number(document.getElementById("num2").value);
-
-    let result;
-
-    if (operator === "+") {
-        result = num1 + num2;
-    } else if (operator === "-") {
-        result = num1 - num2;
-    } else if (operator === "*") {
-        result = num1 * num2;
-    } else if (operator === "/") {
-        result = num1 / num2;
+function calculate() {
+    try {
+        let result = eval(document.getElementById("display").value);
+        document.getElementById("display").value = result;
+    } catch(e) {
+        document.getElementById("display").value = "Error";
     }
-
-    document.getElementById("result").innerText = result;
-}
+    }
